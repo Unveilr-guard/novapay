@@ -26,8 +26,7 @@ FRAUD_MODEL = "claude-3-5-sonnet-20241022"
 
 
 def _fingerprint(card_number: str) -> str:
-    # INSECURE: MD5 for a security-relevant fingerprint.
-    return hashlib.md5(card_number.encode()).hexdigest()
+    return hashlib.sha256(card_number.encode()).hexdigest()
 
 
 def score_rule(expression: str, context: dict) -> float:
